@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS images (
+	id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+	url_hash CHAR(64) NOT NULL UNIQUE,
+	url TEXT NOT NULL,
+	page_url TEXT NOT NULL,
+	filename VARCHAR(255) NOT NULL,
+	alt TEXT NOT NULL,
+	title TEXT NOT NULL,
+	width INT NOT NULL,
+	height INT NOT NULL,
+	format VARCHAR(16) NOT NULL,
+	thumbnail VARCHAR(255) NOT NULL,
+	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	INDEX idx_format (format),
+	INDEX idx_size (width, height)
+) CHARACTER SET utf8mb4
