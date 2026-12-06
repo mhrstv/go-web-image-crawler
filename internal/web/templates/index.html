@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Search</title>
+<style>
+body { font-family: sans-serif; margin: 0; padding: 1.5rem; background: #f5f5f5; color: #222; }
+form { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+label { display: flex; flex-direction: column; font-size: .8rem; gap: .25rem; }
+input { padding: .4rem; }
+button { padding: .5rem 1rem; align-self: end; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.card { background: #fff; border-radius: 6px; padding: .75rem; font-size: .8rem; overflow-wrap: anywhere; }
+.card img { max-width: 200px; display: block; margin-bottom: .5rem; }
+.card a { color: #0645ad; }
+</style>
+</head>
+<body>
+<h1>Image Search</h1>
+<form method="get" action="/">
+<label>URL<input name="url" value="{{.Filter.URL}}"></label>
+<label>Page URL<input name="page" value="{{.Filter.PageURL}}"></label>
+<label>Filename<input name="filename" value="{{.Filter.Filename}}"></label>
+<label>Alt text<input name="alt" value="{{.Filter.Alt}}"></label>
+<label>Title<input name="title" value="{{.Filter.Title}}"></label>
+<label>Format<input name="format" value="{{.Filter.Format}}" placeholder="png, jpeg, gif, webp, svg"></label>
+<label>Min width<input type="number" min="0" name="min_width" value="{{if .Filter.MinWidth}}{{.Filter.MinWidth}}{{end}}"></label>
+<label>Max width<input type="number" min="0" name="max_width" value="{{if .Filter.MaxWidth}}{{.Filter.MaxWidth}}{{end}}"></label>
+<label>Min height<input type="number" min="0" name="min_height" value="{{if .Filter.MinHeight}}{{.Filter.MinHeight}}{{end}}"></label>
+<label>Max height<input type="number" min="0" name="max_height" value="{{if .Filter.MaxHeight}}{{.Filter.MaxHeight}}{{end}}"></label>
+<button type="submit">Search</button>
+</form>
+<p>{{len .Images}} images</p>
+<div class="grid">
+{{range .Images}}
+<div class="card">
+<img src="/thumbs/{{.Thumbnail}}" alt="{{.Alt}}">
+<div><strong>{{.Filename}}</strong></div>
+<div>{{.Width}} x {{.Height}} · {{.Format}}</div>
+{{if .Alt}}<div>Alt: {{.Alt}}</div>{{end}}
+{{if .Title}}<div>Title: {{.Title}}</div>{{end}}
+<div><a href="{{.URL}}" target="_blank" rel="noopener">Image</a> · <a href="{{.PageURL}}" target="_blank" rel="noopener">Page</a></div>
+</div>
+{{end}}
+</div>
+</body>
+</html>
